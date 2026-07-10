@@ -18,6 +18,21 @@ export TXTRACT_API_KEY=change-me
 uvicorn server:app --host 0.0.0.0 --port 9091
 ```
 
+### Docker (Quick start)
+
+Si prefieres ejecutar txtract en un contenedor Docker, puedes hacerlo rápidamente así:
+
+```bash
+# Construir la imagen
+docker build -t txtract .
+
+# Ejecutar el contenedor (definir la API key mediante variable de entorno)
+docker run -p 9091:9091 -e TXTRACT_API_KEY=change-me txtract
+
+# Ejecutar en segundo plano usando un archivo .env
+docker run -d --env-file .env -p 9091:9091 txtract
+```
+
 ## API
 
 ### `POST /extract`
